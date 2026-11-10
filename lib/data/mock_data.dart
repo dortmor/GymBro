@@ -1,0 +1,611 @@
+import '../models/ejercicio.dart';
+import '../models/ejercicio_en_sesion.dart';
+import '../models/persona.dart';
+import '../models/rutina.dart';
+import '../models/serie_realizada.dart';
+import '../models/sesion_entrenamiento.dart';
+
+class MockData {
+  static Persona persona = Persona(
+    id: '1',
+    nombre: 'Invitado',
+    pesoKg: 70,
+    alturaCm: 170,
+    sexo: Sexo.hombre,
+    edad: 21,
+    masaMuscularKg: 34.2,
+    porcentajeGrasa: 18.5,
+  );
+
+  static final ejercicios = <Ejercicio>[
+    Ejercicio(
+      id: 'e1',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Press de Banca Plano',
+      descripcion:
+          'Con la barra a la altura del pecho, hombros apoyados en el banco y pies apoyados empujar formando un pequeño arco de movimiento',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Tríceps'],
+      imagenUrl: 'assets/ejercicios/press_de_banca_plano.png',
+    ),
+    Ejercicio(
+      id: 'e2',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Extensión de tríceps tras nuca en polea',
+      descripcion:
+          'Con agarre neutro con los codos apuntando al frente hacer un movimiento ascendente de la polea',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Triceps'],
+      imagenUrl: 'assets/ejercicios/triceps_polea_tras_nuca.png',
+    ),
+    Ejercicio(
+      id: 'e3',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Remo con Mancuerna',
+      descripcion: 'Con un brazo apoyado en el banco y el tronco ligeramente inclinado hacia adelante, tirar del codo hacia atrás manteniendo la muñeca recta.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Espalda', 'Biceps'],
+      imagenUrl: 'assets/ejercicios/remo_con_mancuerna.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e4',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Remo bajo abierto',
+      descripcion:
+          'Con el tronco recto llevar las manos a al altura del abdomen buscando juntar escapulas, usando un agarre prono.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda alta'],
+      imagenUrl: 'assets/ejercicios/remo_abierto.png',
+    ),
+    Ejercicio(
+      id: 'e5',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Remo bajo cerrado',
+      descripcion:
+          'Con el tronco recto llevar las manos a al altura del abdomen buscando juntar escapulas, usando un agarre neutro.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda alta'],
+      imagenUrl: 'assets/ejercicios/remo_cerrado.png',
+    ),
+    Ejercicio(
+      id: 'e6',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Jalon al pecho',
+      descripcion:
+          'Con un agarre a la anchura de los hombros y agarre prono buscar que la barra baje hasta el cuello, buscando que los codos bajen perpendicularmente al suelo.',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda'],
+      imagenUrl: 'assets/ejercicios/jalon_al_pecho.png',
+    ),
+    Ejercicio(
+      id: 'e7',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Press inclinado mancuernas',
+      descripcion:
+          'Con el banco con una ligera inclinación y los codos ligeramente doblados hacia el cuerpo empujar hasta estirar completamente los brazos.',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Tríceps'],
+      imagenUrl: 'assets/ejercicios/press_inclinado_mancuernas.png',
+      es_peso_doble: true,
+
+    ),
+    Ejercicio(
+      id: 'e8',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Extension de cuadriceps',
+      descripcion:
+          'Con la espalda completamente apoyada y la barra a la altura de los tobillos elevar de forma controlada.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Cuadriceps'],
+      imagenUrl: 'assets/ejercicios/extension_cuadriceps.png',
+    ),
+    Ejercicio(
+      id: 'e9',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Aperturas en maquina',
+      descripcion:
+          'Con los brazos completamente extendidos realizar un movimiento que busque cerrar los brazos intentando juntar los codos.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho'],
+      imagenUrl: 'assets/ejercicios/aperturas_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e10',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Press militar con mancuernas',
+      descripcion:
+          'Sentado en un banco ligeramente inclinado hacia atras antebrazos perpendiculares al suelo y una ligera rotacion buscando juntar los codos aplicamos fuerza hacia arriba.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/press_militar_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e11',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Curl de biceps con mancuernas',
+      descripcion:
+          'De pie o sentado sujetar las mancuernas con agarre supino intentando no balancearse en el movimiento.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Biceps'],
+      imagenUrl: 'assets/ejercicios/curl_biceps_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e12',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Curl martillo',
+      descripcion:
+          'De pie o sentado sujetar las mancuernas con agarre neutro intentando no balancearse en el movimiento.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Biceps'],
+      imagenUrl: 'assets/ejercicios/curl_martillo.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e13',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Extension de Tríceps en polea alta',
+      descripcion:
+          'Sujetar la cuerda con ambas manos y extender los codos, manteniendo los brazos pegados al cuerpo y realizando el movimiento de forma controlada.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Triceps'],
+      imagenUrl: 'assets/ejercicios/extension_triceps_bi.png',
+    ),
+    Ejercicio(
+      id: 'e14',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Curl de biceps en maquina',
+      descripcion:
+          'Con las axilas pegadas a la maquina y el asiento a una baja altura realizar un movimiento controlado.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Biceps'],
+      imagenUrl: 'assets/ejercicios/curl_biceps_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e15',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Hack Squat',
+      descripcion:
+          'Con los pies en el centro de la plataforma separados a la altura de los hombros bajar hasta formar un angulo de 90 grados con las rodillas.',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Cuadriceps', 'Femoral', 'Gluteos'],
+      imagenUrl: 'assets/ejercicios/hack_squat.png',
+    ),
+    Ejercicio(
+      id: 'e16',
+      equipamiento: Equipamiento.corporal,
+      nombre: 'Abdomen en banco',
+      descripcion:
+          'Con el tronco recto elevarse hasta estar perpendicular al suelo, luego dejarse caer de forma controlada.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Abdomen'],
+      imagenUrl: 'assets/ejercicios/abdomen_banco.png',
+    ),
+    Ejercicio(
+      id: 'e17',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Aductor en maquina',
+      descripcion:
+          'Intentar juntar las rodillas controlando la dejada con la mayor extension posible.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Aductores'],
+      imagenUrl: 'assets/ejercicios/aductor_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e18',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Pecho en maquina',
+      descripcion:
+          'Usando un agarre prono o neutro empujar la carga estirando por completo los brazos.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho'],
+      imagenUrl: 'assets/ejercicios/pecho_maquina.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e19',
+      equipamiento: Equipamiento.corporal,
+      nombre: 'Espalda baja',
+      descripcion:
+          'Con el tren superior pegado a la maquina y el tronco recto elevarse hasta estar completamente recto y bajar todo lo que se pueda.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda baja'],
+      imagenUrl: 'assets/ejercicios/espalda_baja.png',
+    ),
+    Ejercicio(
+      id: 'e20',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Extensión katana de tríceps en polea',
+      descripcion:
+          'Sosteniendo la carga tras la cabeza mantener el codo inmovil estirando el brazo simulando extraer una katana.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Triceps'],
+      imagenUrl: 'assets/ejercicios/triceps_katana.png',
+      es_peso_doble: true,
+    ),
+
+    Ejercicio(
+      id: 'e21',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Abdomen en máquina',
+      descripcion:
+          'Con los pies fijos en la parte inferior y las manos en los soportes superiores buscar juntar codos con rodillas apretando el abdomen.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Abdomen'],
+      imagenUrl: 'assets/ejercicios/abdomen_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e22',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Curl de antebrazo con barra',
+      descripcion:
+          'Con un agarre prono tras la espalda elevar la barra doblando solo la muñeca.',
+      romCm: 5,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Antebrazos'],
+      imagenUrl: 'assets/ejercicios/antebrazo_barra.png',
+    ),
+    Ejercicio(
+      id: 'e23',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Curl de antebrazo prono',
+      descripcion:
+          'Con un agarre prono y el brazo apoyado en un banco buscar levantar la mancuerna doblando la muñeca.',
+      romCm: 5,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Antebrazos'],
+      imagenUrl: 'assets/ejercicios/antebrazo_palma_abajo.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e24',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Flexión de antebrazo',
+      descripcion:
+          'Con agarre supino y el brazo apoyado en un banco buscar levantar la mancuerna doblando la muñeca.',
+      romCm: 5,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Antebrazos'],
+      imagenUrl: 'assets/ejercicios/antebrazos.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e25',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Curl Bayesian en polea',
+      descripcion:
+          'Con la carga atrás sin mover el codo realizar el curl.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Biceps'],
+      imagenUrl: 'assets/ejercicios/curl_bayesian.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e26',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Curl inclinado con mancuernas',
+      descripcion:
+          'Sentado en banco inclinado a 45º dejar los brazos estirados y flexionar el biceps manteniendo el codo fijo.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Biceps'],
+      imagenUrl: 'assets/ejercicios/curl_inclinado.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e27',
+      equipamiento: Equipamiento.corporal,
+      nombre: 'Dominadas',
+      descripcion:
+          'Colgar de la barra con una anchura un poco superior a la de los hombros y tirar hasta que la barbilla sobrepase la barra.',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda', 'Biceps', 'Abdomen', 'Antebrazos'],
+      imagenUrl: 'assets/ejercicios/dominadas.png',
+    ),
+    Ejercicio(
+      id: 'e28',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Elevaciones laterales en polea',
+      descripcion:
+          'Con la polea a la altura de la cadera y el tronco recto buscar alejar la carga del cuerpo .',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/elevacionees_laterales_polea.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e29',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Elevaciones laterales con mancuernas',
+      descripcion:
+          'Con el cuerpo ligeramente inclinado hacia adelante y los brazos estirados llevar las mancuernas hacia los lados elevación de brazos hacia los lados para deltoides medio.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/elevaciones_laterales_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e30',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Extensión de tríceps unilateral en polea',
+      descripcion:
+          'Con la polea a la altura de la cabeza y el codo pegado al cuerpo extender el triceps.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.unilateral,
+      musculosImplicados: ['Triceps'],
+      imagenUrl: 'assets/ejercicios/extension_triceps_unilateral.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e31',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Curl femoral sentado en máquina',
+      descripcion:
+          'Con el cuerpo completamente apoyado en el banco flexionar las rodillas llevando el talón al gluteo.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Femoral'],
+      imagenUrl: 'assets/ejercicios/femoral_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e32',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Curl femoral tumbado',
+      descripcion:
+          'Tumbado boca abajo flexionar las rodillas llevando el talón al gluteo .',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Femoral'],
+      imagenUrl: 'assets/ejercicios/femoral_tumbado.png',
+    ),
+    Ejercicio(
+      id: 'e33',
+      equipamiento: Equipamiento.corporal,
+      nombre: 'Fondos en paralelas',
+      descripcion:
+          'Apoyarse en las barras manteniendo el cuerpo recto y flexionar los codos llevando el pecho hacia el suelo.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/fondos.png',
+    ),
+    Ejercicio(
+      id: 'e34',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Gemelos en máquina',
+      descripcion:
+          'Con la punta de los pies sobre el escalón buscar estirar completamente el gemelo controlando el movimiento.',
+      romCm: 15,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Gemelos'],
+      imagenUrl: 'assets/ejercicios/gemelos_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e35',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Elevación frontal',
+      descripcion:
+          'Con el tronco recto y los brazos completamente estirados elevar las mancuernas hacia adelante.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/hombro_frontal.png',
+    ),
+    Ejercicio(
+      id: 'e36',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Elevaciones frontales con mancuernas',
+      descripcion:
+          'Con el tronco recto y los brazos completamente estirados llevar la mancuerna hacia el frente.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/hombro_frontal_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e37',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Elevación frontal en polea',
+      descripcion:
+          'Con un agarre prono y los codos flexionado elevar la carga hasta la barbilla.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/hombro_frontal_polea.png',
+    ),
+    Ejercicio(
+      id: 'e38',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Hombro posterior con mancuernas',
+      descripcion:
+          'Con el banco inclinado a unos 30º, tumbado boca abajo sobre el banco brazos estirados elevamos las mancuernas buscando juntar escápulas.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/hombro_posterior_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e39',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Deltoides posterior en máquina',
+      descripcion:
+          'Pecho completamente pegado, brazos completamente estirados buscar maximizar el estiramiento del hombro posterior.',
+      romCm: 30,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Hombros'],
+      imagenUrl: 'assets/ejercicios/hombro_posterior_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e40',
+      equipamiento: Equipamiento.polea,
+      nombre: 'Pecho en polea',
+      descripcion:
+          'Con una ligera inclinación del cuerpo hacia adelante y brazos estirados buscar juntar las manos.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho'],
+      imagenUrl: 'assets/ejercicios/pecho_polea.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e41',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Prensa de piernas',
+      descripcion:
+          'Con los pies en medio de la prensa y la espalda totalmente pegada empujar la carga.',
+      romCm: 50,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Cuadriceps', 'Gluteos'],
+      imagenUrl: 'assets/ejercicios/prensa.png',
+    ),
+    Ejercicio(
+      id: 'e42',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Press de banca en multipower',
+      descripcion:
+          'Con la barra a la altura del pecho, hombros apoyados en el banco y pies apoyados empujar hasta estirar por completo los brazos',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/press_banca_smith.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e43',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Press inclinado en multipower',
+      descripcion:
+          'Con el banco con una ligera inclinación y los codos ligeramente doblados hacia el cuerpo empujar hasta estirar completamente los brazos.',
+      romCm: 45,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/press_banca_smith_inclinado.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e44',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Press tumbado en máquina',
+      descripcion:
+          'Tumbado con los hombros apoyados y los pies en el suelo levantar la carga estirando los brazos.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/press_tumbado_maquina.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e45',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Remo en máquina agarre abierto',
+      descripcion:
+          'Con un agarre prono traccionar la carga juntando escapulas.',
+      romCm: 35,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda alta'],
+      imagenUrl: 'assets/ejercicios/remo_abierto_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e46',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Remo en máquina agarre neutro',
+      descripcion:
+          'Con un agarre neutro traccionar la carga juntando escapulas.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda alta'],
+      imagenUrl: 'assets/ejercicios/remo_cerrado_maquina.png',
+    ),
+    Ejercicio(
+      id: 'e47',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Remo en barra T',
+      descripcion:
+          'Con el pecho apoyado en el banco elevar la carga flexionando los brazos juntando escapulas para mayor estimulo.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Espalda'],
+      imagenUrl: 'assets/ejercicios/remo_t.png',
+    ),
+    Ejercicio(
+      id: 'e48',
+      equipamiento: Equipamiento.mancuerna,
+      nombre: 'Trapecio con mancuernas',
+      descripcion:
+          'Elevar los hombros apretando el trapecio y dejando la carga totalmente colgada para maximizar la carga.',
+      romCm: 15,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Trapecio'],
+      imagenUrl: 'assets/ejercicios/trapecio_mancuernas.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e49',
+      equipamiento: Equipamiento.barra,
+      nombre: 'Pullover con barra',
+      descripcion:
+          'Tumbado en el banco con los brazos estirados sobre el pecho, bajar la barra en arco por detrás de la cabeza hasta notar el estiramiento en el pectoral y dorsal, luego volver a la posición inicial sin doblar los codos.',
+      romCm: 50,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Espalda'],
+      imagenUrl: 'assets/ejercicios/pullover_barra.png',
+    ),
+    Ejercicio(
+      id: 'e50',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'Pecho en máquina con discos',
+      descripcion:
+          'Sentado con la espalda totalmente apoyada en el respaldo y los codos a la altura de los hombros, empujar los brazos hacia adelante hasta estirarlos por completo apretando el pectoral en el punto de máxima contracción.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/pecho_maquina_discos.png',
+      es_peso_doble: true,
+    ),
+    Ejercicio(
+      id: 'e51',
+      equipamiento: Equipamiento.maquina,
+      nombre: 'ejercicio',
+      descripcion:
+          'Sentado con la espalda totalmente apoyada en el respaldo y los codos a la altura de los hombros, empujar los brazos hacia adelante hasta estirarlos por completo apretando el pectoral en el punto de máxima contracción.',
+      romCm: 40,
+      tipoMovimiento: TipoMovimiento.bilateral,
+      musculosImplicados: ['Pecho', 'Triceps'],
+      imagenUrl: 'assets/ejercicios/pecho_maquina_discos.png',
+      es_peso_doble: true,
+    ),
+  ];
+
+  static final rutinas = <Rutina>[];
+
+  static final sesiones = <SesionEntrenamiento>[];
+}
