@@ -11,16 +11,11 @@
 
 ## 📱 Vista previa
 
-> 💡 *Consejo: Añade aquí 2 o 3 capturas de pantalla (o un GIF corto) desde tu móvil mostrando la pantalla de rutinas y el registro de series.*
-
-<!-- Descomenta y reemplaza las rutas cuando subas tus imágenes a una carpeta /screenshots
 <p align="center">
-  <img src="screenshots/home.png" width="250" alt="Pantalla principal" />
-  <img src="screenshots/rutina.png" width="250" alt="Registro de entrenamiento" />
-  <img src="screenshots/progreso.png" width="250" alt="Métricas y volumen" />
+  <img src="Screenshots/1794244107212.jpg" width="250" alt="Pantalla principal" />
+  <img src="Screenshots/1794244107514.jpg" width="250" alt="Registro de entrenamiento" />
+  <img src="Screenshots/1794244108896.jpg" width="250" alt="Métricas y volumen" />
 </p>
--->
-
 ---
 
 ## ✨ Características principales
