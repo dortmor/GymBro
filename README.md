@@ -103,19 +103,3 @@ flutter run
 - [ ] Sincronización opcional en la nube
 
 ---
-
-## Contribuciones
-
-Las contribuciones son bienvenidas. Para cambios significativos, se recomienda abrir previamente un *issue* para discutir la propuesta.
-
-1. Hacer un *fork* del proyecto.
-2. Crear una rama para la funcionalidad (`git checkout -b feature/nueva-funcionalidad`).
-3. Confirmar los cambios (`git commit -m "Añadir nueva funcionalidad"`).
-4. Subir la rama (`git push origin feature/nueva-funcionalidad`).
-5. Abrir un *Pull Request*.
-
----
-
-## Licencia
-
-Pendiente de definir. Se recomienda añadir un archivo `LICENSE` al repositorio (por ejemplo, MIT) y actualizar esta sección.
